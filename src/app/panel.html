@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'">
+<title>Audio Cast</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<header>
+  <h1>Audio Cast</h1>
+  <button id="toggle-settings" class="quiet" aria-expanded="false" aria-controls="settings">Settings</button>
+</header>
+<main id="main">
+  <p id="notice" role="status" hidden></p>
+  <p id="cannot-mute" class="hint" hidden>Your PC keeps playing too: its current output device goes silent for the cast when muted. To cast with the PC muted, choose another output in Windows sound settings.</p>
+  <ul id="speakers" aria-label="Speakers"></ul>
+  <p id="empty">Looking for speakers… They must be on the same network as this PC. You can also add one by address in Settings.</p>
+</main>
+<section id="settings" aria-label="Settings" hidden>
+  <label class="row"><span>Mute this PC while casting</span><input type="checkbox" data-setting="muteLocal"></label>
+  <label class="row"><span>Start with Windows</span><input type="checkbox" data-setting="openAtLogin"></label>
+  <label class="row"><span>Resume the last speakers on start</span><input type="checkbox" data-setting="resume"></label>
+  <label class="row"><span>Volume shortcuts <small>Ctrl+Alt+U / D / M</small></span><input type="checkbox" data-setting="shortcuts"></label>
+  <label class="field"><span>What to cast</span><select id="source"></select></label>
+  <form id="add" class="field">
+    <label for="address">Add a speaker by address</label>
+    <div class="inline"><input id="address" placeholder="192.168.1.20" autocomplete="off" spellcheck="false" required><button>Add</button></div>
+  </form>
+  <div class="field">
+    <span>Use any phone or computer as a speaker</span>
+    <p class="hint">Open this link on a device in your network. Anyone who has it can hear this PC.</p>
+    <div id="links"></div>
+  </div>
+</section>
+<footer>
+  <button id="sync" class="primary">Sync speakers</button>
+  <p id="sync-hint">Plays a short hiss on each speaker and listens with your microphone. Nothing is recorded to disk.</p>
+</footer>
+<script src="panel.js"></script>
+</body>
+</html>
