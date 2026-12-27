@@ -1,5 +1,4 @@
 node_modules/
-build
+build/
 dist/
 .DS_Store
-bin/ffmpeg
